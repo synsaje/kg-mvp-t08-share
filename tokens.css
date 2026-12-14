@@ -1,0 +1,130 @@
+/* kg_mvp 디자인 토큰 — 라이트 기본, [data-theme="dark"] 다크.
+   색은 Okabe-Ito 계열(색약 안전)을 바탕으로 하되, 글자색은 4.5:1 이상이 되도록 어둡게 조정했다. */
+:root {
+  /* 면 */
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --surface-2: #EFECE4;
+  --surface-3: #E6E2D6;
+  --line: #D8D3C6;
+  --line-strong: #A9A290;
+  /* 글자 */
+  --ink: #1C2230;
+  --ink-2: #444B5A;
+  --ink-3: #596070;
+  --on-brand: #FFFFFF;
+  /* 브랜드·강조 */
+  --brand: #1F4E5F;
+  --brand-soft: #E1EDF0;
+  --focus: #0B5FFF;
+  /* 한계 문구 띠(두 테마 공통) */
+  --notice-bg: #262B3A;
+  --notice-ink: #F6F1E4;
+  --notice-accent: #F2C14E;
+  /* 극성: 파랑(+)·주황(−)  — 색약에서도 구분되는 쌍 */
+  --pos: #0072B2;
+  --pos-text: #00598F;
+  --pos-soft: #E0EEF8;
+  --neg: #D55E00;
+  --neg-text: #A33F00;
+  --neg-soft: #FBE9DC;
+  /* 순환: 자주(R 강화)·청록(B 균형) */
+  --loop-r: #A8387F;
+  --loop-r-text: #8E2A6A;
+  --loop-r-soft: #F6E4EE;
+  --loop-b: #00796B;
+  --loop-b-text: #00665A;
+  --loop-b-soft: #DDF0EC;
+  /* 상태 */
+  --ok: #1B6E3C;
+  --ok-soft: #E1F1E6;
+  --warn: #8A5A00;
+  --warn-soft: #FBF0D5;
+  --danger: #A32A2A;
+  --danger-soft: #F8E3E1;
+  /* 퓨처스 휠 출처 */
+  --graph: #2D5F8B;
+  --graph-soft: #E4EDF6;
+  --human: #8A5A00;
+  --human-soft: #FBF0D5;
+  --human-line: #B7791F;
+  /* 그래프 면 */
+  --canvas: #FBFAF7;
+  --grid: #ECE8DD;
+
+  /* 타이포 */
+  --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", "Batang", "AppleMyungjo", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 0.969rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.1rem;
+  --lh-body: 1.7;
+  --lh-tight: 1.35;
+
+  /* 간격(4px 단위) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px;
+  /* 모서리 */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-pill: 999px;
+  /* 그림자 */
+  --shadow-1: 0 1px 2px rgba(28, 34, 48, .06), 0 1px 1px rgba(28, 34, 48, .04);
+  --shadow-2: 0 6px 18px rgba(28, 34, 48, .10), 0 2px 4px rgba(28, 34, 48, .06);
+  /* 모션 */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --notice-h: 38px;
+  --nav-h: 56px;
+}
+
+[data-theme="dark"] {
+  --bg: #12161F;
+  --surface: #1A2030;
+  --surface-2: #222A3B;
+  --surface-3: #2B3448;
+  --line: #333D53;
+  --line-strong: #5A6580;
+  --ink: #ECE9E1;
+  --ink-2: #BEC4D0;
+  --ink-3: #9BA4B5;
+  --on-brand: #0F1A20;
+  --brand: #7FC4D6;
+  --brand-soft: #1D323A;
+  --focus: #7DB0FF;
+  --pos: #5AB1F0;
+  --pos-text: #7EC3F5;
+  --pos-soft: #17293A;
+  --neg: #FF9A5C;
+  --neg-text: #FFAE7D;
+  --neg-soft: #3A2517;
+  --loop-r: #E58AC4;
+  --loop-r-text: #EDA3D2;
+  --loop-r-soft: #381C2E;
+  --loop-b: #4DD0BC;
+  --loop-b-text: #6FDCCB;
+  --loop-b-soft: #15312D;
+  --ok: #6FCF97;
+  --ok-soft: #173024;
+  --warn: #E2B44E;
+  --warn-soft: #362C14;
+  --danger: #FF8A80;
+  --danger-soft: #3A1C1C;
+  --graph: #7DB3E8;
+  --graph-soft: #18283A;
+  --human: #E2B44E;
+  --human-soft: #362C14;
+  --human-line: #E2B44E;
+  --canvas: #151A26;
+  --grid: #1F2636;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, .45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

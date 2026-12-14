@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이머징 이슈 인과순환지도 · 검토용 초안</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var t = null; try { t = localStorage.getItem('kg-theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<meta name="description" content="호라이즌 스캐닝으로 모은 미래 신호를 가설과 변수로 정리하고, 미래 신호가 번져 가는 경로를 그려 봅니다. 검토용 초안이며 예측이 아닙니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이머징 이슈 인과순환지도">
+<meta property="og:url" content="https://synsaje.github.io/kg-mvp-t08-share/">
+<meta property="og:title" content="미래 신호가 어디까지 번지는가 · 이머징 이슈 인과순환지도">
+<meta property="og:description" content="미래 신호가 번져 가는 후보 경로를 시나리오로 그립니다. 검토용 초안, 미검증이며 예측이 아닙니다.">
+<meta property="og:image" content="https://synsaje.github.io/kg-mvp-t08-share/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미래 신호가 어디까지 번지는가 — 이머징 이슈 인과순환지도">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미래 신호가 어디까지 번지는가 · 이머징 이슈 인과순환지도">
+<meta name="twitter:image" content="https://synsaje.github.io/kg-mvp-t08-share/og.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#view">본문으로 건너뛰기</a>
+
+<!-- 한계 문구: 모든 화면 상단에 고정. 접거나 숨기는 기능을 두지 않는다. -->
+<div class="notice" role="note" aria-label="이용 한계 안내">
+  <span class="dot" aria-hidden="true"></span>
+  <span id="notice-text">검토용 초안, 미검증 · 후보 경로, 에이전트 검증, 투자 판단·예측 아님</span>
+  <span class="mockflag" id="mockflag" hidden>목 데이터(예시)</span>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/" aria-label="대문으로 가기">이머징 이슈 인과순환지도<small>미래 신호 사전 · 인과관계지도 · 미래전개도</small></a>
+    <nav class="tabs" id="tabs" aria-label="화면 이동">
+      <a class="tab" href="#/map" data-route="map"><span class="tn">0</span>전체 조망</a>
+      <a class="tab" href="#/megatrend" data-route="megatrend"><span class="tn">1</span>메가트렌드</a>
+      <a class="tab" href="#/packet" data-route="packet"><span class="tn">2</span>이슈 패킷</a>
+      <a class="tab" href="#/cld" data-route="cld"><span class="tn">3</span>인과순환지도</a>
+      <a class="tab" href="#/wheel" data-route="wheel"><span class="tn">4</span>퓨처스 휠</a>
+      <a class="tab" href="#/gaps" data-route="gaps"><span class="tn">5</span>지식 공백 지도</a>
+      <a class="tab" href="#/signals" data-route="signals"><span class="tn">6</span>신호 카드</a>
+    </nav>
+    <button class="iconbtn" id="theme" type="button" aria-label="화면 밝기 바꾸기">◐ 밝기</button>
+  </div>
+</header>
+
+<section class="themebar" id="themebar" aria-label="주제 선택"></section>
+
+<main id="view" tabindex="-1" aria-live="polite"></main>
+<footer class="site-foot">
+  <p class="sf-tag">With Hindsight, Through Insight, To Actionable Foresight</p>
+  <p class="sf-copy">© 2026 Yoon, Keeyoung. All rights reserved.</p>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

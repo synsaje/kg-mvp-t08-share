@@ -1,0 +1,8 @@
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: *
+Disallow: /

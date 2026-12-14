@@ -716,6 +716,70 @@ body.is-home .site-foot { border-top: 0; margin-top: 0; padding-top: 0; }
 .site-foot .sf-tag { margin: 0 0 6px; font-size: var(--fs-sm); color: var(--ink-2); letter-spacing: .02em; }
 .site-foot .sf-copy { margin: 0; }
 
+/* ── 모바일 상단 내비 압축 (2026-12-14): 탭 7개가 줄바꿈되어 세로로 길어지던 문제 ──
+   좁은 화면에서는 탭을 한 줄 가로 스크롤로 두고, 제목·밝기 버튼은 첫 줄에 둔다. */
+@media (max-width: 860px) {
+  .topbar { position: static; }
+  .topbar-in { gap: 0 var(--sp-3); padding: 6px var(--sp-4) 0; min-height: 0; }
+  .brand { font-size: 1rem; flex: 1 1 auto; }
+  .iconbtn { order: 2; padding: 4px 10px; }
+  .tabs { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+          -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(var(--sp-4) * -1); padding: 0 var(--sp-4); }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; padding: 10px 10px; font-size: var(--fs-sm); white-space: nowrap; }
+}
+
+/* ── 모바일 상단 압축 2차: 주제 칩 13개가 여러 줄로 쌓이던 문제, 한계 문구 띠 ── */
+@media (max-width: 860px) {
+  .notice { min-height: 0; padding: 4px 12px; font-size: var(--fs-xs); line-height: 1.35; }
+  .themebar-in { padding: 6px var(--sp-4) 8px; }
+  .th-head { flex-wrap: nowrap; margin-bottom: 4px; gap: 8px; white-space: nowrap; overflow: hidden; }
+  .th-now { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .th-chips { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+              scrollbar-width: none; margin: 0 calc(var(--sp-4) * -1); padding: 0 var(--sp-4) 2px; }
+  .th-chips::-webkit-scrollbar { display: none; }
+  .th-chip { flex: none; white-space: nowrap; min-height: 30px; }
+}
+
+/* ── 모바일 탭 3차: 가로 스크롤 대신 칸에 나눠 담기(잘림 방지) ──
+   폭에 따라 한 줄에 4~7개씩 자동 배치되고 7개 탭이 모두 보인다. */
+@media (max-width: 860px) {
+  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 0;
+          overflow: visible; flex-wrap: initial; margin: 0 calc(var(--sp-4) * -1); padding: 0 var(--sp-2); }
+  .tab { flex: initial; justify-content: center; gap: 4px; padding: 8px 4px; text-align: center;
+         white-space: normal; line-height: 1.2; font-size: var(--fs-sm); }
+  .tab[aria-current="page"]::after { left: 6px; right: 6px; }
+}
+
+/* ── 모바일 주제 선택: "주제 ▾" 버튼으로 접기 (데스크톱은 그대로 펼침) ── */
+.th-toggle { display: none; }
+@media (max-width: 860px) {
+  .th-head > b { display: none; }
+  .th-toggle { display: inline-flex; align-items: center; flex: none; font: inherit; font-size: var(--fs-sm); font-weight: 700;
+               padding: 4px 12px; min-height: 32px; border: 1px solid var(--line-strong, var(--ink-3)); border-radius: var(--r-pill);
+               background: var(--surface); color: var(--ink); cursor: pointer; }
+  .th-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .th-caret { display: inline-block; margin-left: 4px; transition: transform var(--dur-1) var(--ease); }
+  .themebar.open .th-caret { transform: rotate(180deg); }
+  .th-chips { display: none; }
+  .themebar.open .th-chips { display: flex; flex-wrap: wrap; overflow: visible; margin: 6px 0 0; padding: 0; }
+}
+
+/* ── 이웃 변수 '원인/결과' 라벨이 세로로 쪼개지던 문제 ──
+   전역 .rel{padding-left:18px}(목록용)이 .rowlink .rel에도 먹혀 글자 폭이 11px 남짓이 되었다. */
+.rowlink .rel { padding-left: 0; width: auto; min-width: 2.4em; white-space: nowrap; }
+
+/* ── 모바일 가로 넘침 방지 ──
+   1fr은 안쪽 내용의 최소 폭 아래로 줄지 않아 본문이 화면보다 넓어졌다. minmax(0,1fr)로 바꾼다. */
+@media (max-width: 860px) {
+  .packet { grid-template-columns: minmax(0, 1fr); }
+  .packet > *, .packet-main, .side-col { min-width: 0; }
+  .hyp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .twocol { grid-template-columns: minmax(0, 1fr); }
+  main { overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) { .hyp-list { grid-template-columns: minmax(0, 1fr); } }
+
 .pm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--sp-3); }
 .pm-card { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 108px; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: inherit; text-decoration: none; }
 .pm-item.open .pm-card { border: 2px solid #2A8FA8; box-shadow: var(--shadow-1); }

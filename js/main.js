@@ -50,14 +50,18 @@ function drawThemebar() {
   themebar.replaceChildren(
     h('div', { class: 'themebar-in' },
       h('div', { class: 'th-head' }, h('b', null, '주제'),
+        h('button', { type: 'button', class: 'th-toggle', 'aria-expanded': String(themebar.classList.contains('open')), 'aria-controls': 'th-chips',
+          onclick: () => { const o = themebar.classList.toggle('open'); themebar.querySelector('.th-toggle').setAttribute('aria-expanded', String(o)); } },
+          '주제 ', h('span', { class: 'th-caret', 'aria-hidden': 'true' }, '▾')),
         h('span', { class: 'th-now', 'aria-live': 'polite' }, t0 ? `${t0.name} · 가설 ${t0.n_hyp}개 · 신호 ${t0.n_signal}건${t0.ready ? '' : ' · 준비 중(초안 없음)'}` : cur)),
-      h('div', { class: 'th-chips', role: 'group', 'aria-label': '주제 13개 중 하나 고르기' },
+      h('div', { class: 'th-chips', id: 'th-chips', role: 'group', 'aria-label': '주제 13개 중 하나 고르기' },
         themes.map((t) => h('button', { type: 'button', class: 'th-chip' + (t.ready ? '' : ' pending'), 'aria-pressed': String(t.id === cur), 'data-theme': t.id,
           title: `${t.name} — 가설 ${t.n_hyp}개 · 신호 ${t.n_signal}건${t.ready ? '' : ' · 준비 중'}`, onclick: () => chooseTheme(t.id) },
           h('span', { class: 'tn' }, String(t.ord)), t.name, t.ready ? null : h('span', { class: 'soon' }, '준비 중'))))));
 }
 function chooseTheme(id) {
-  if (id === getTheme()) return;
+  themebar.classList.remove('open'); // 좁은 화면에서는 고르면 접는다
+  if (id === getTheme()) { drawThemebar(); return; }
   setTheme(id);
   const { parts } = parseHash(), name = ROUTES[parts[0]] ? parts[0] : 'packet';
   location.hash = `#/${name}?theme=${id}`; // 이슈·변수 ID는 주제마다 다르므로 하위 경로는 버리고 첫 항목으로

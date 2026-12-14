@@ -9,11 +9,14 @@ import * as map from './views/map.js';
 import * as signals from './views/signals.js';
 import * as home from './views/home.js';
 import * as megatrend from './views/megatrend.js';
+import { initI18n } from './i18n.js';
 
 const ROUTES = { home, map, packet, cld, wheel, gaps, signals, megatrend };
 const view = document.getElementById('view');
 document.getElementById('notice-text').textContent = NOTICE;
 if (MOCK) document.getElementById('mockflag').hidden = false;
+
+initI18n(); // 한/영 전환(화면 문구만)
 
 /* 밝기 전환 */
 document.getElementById('theme').addEventListener('click', () => {
@@ -95,6 +98,7 @@ async function route() {
   }
 }
 export function go(hash) { location.hash = hash; }
+document.addEventListener('langchange', () => { if (parseHash().parts[0] === 'map') route(); }); // 지도 글자는 JS가 줄바꿈하므로 다시 그린다
 window.addEventListener('hashchange', () => { window.scrollTo(0, 0); route(); });
 api.themes().then((r) => { themes = r.themes || []; drawThemebar(); }).catch(() => {});
 route();

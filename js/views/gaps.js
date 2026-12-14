@@ -15,9 +15,9 @@ export async function render() {
   const g = await api.gaps();
   const root = h('div');
   const rows = g.rows || [];
-  root.append(pageHead('5 · 지식 공백 지도', '어디가 얇은가 — 더 확인해야 할 곳',
+  root.append(pageHead('5 · 확인 공백 지도', '어디가 얇은가 — 더 확인해야 할 곳',
     '근거가 부족하거나 한쪽으로 치우친 변수를 위쪽에 올렸습니다. 표시가 많다고 틀렸다는 뜻은 아니며, 먼저 보강할 곳이라는 뜻입니다. 변수 이름을 누르면 지도로 이동합니다.'));
-  if (!rows.length) { root.append(stateView('empty', '표시할 지식 공백이 없습니다', '이 주제는 아직 준비 중(변수 초안 없음)이거나, 모든 변수가 점검 기준을 통과했습니다. 준비 중인 주제는 주제 선택기에 “준비 중”으로 표시됩니다.')); return root; }
+  if (!rows.length) { root.append(stateView('empty', '표시할 확인 공백이 없습니다', '이 주제는 아직 준비 중(변수 초안 없음)이거나, 모든 변수가 점검 기준을 통과했습니다. 준비 중인 주제는 주제 선택기에 “준비 중”으로 표시됩니다.')); return root; }
 
   let sortKey = 'priority';
   const body = h('tbody'), table = h('table', { class: 'gaps' });

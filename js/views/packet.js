@@ -34,7 +34,7 @@ export async function render(params) {
       h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' },
         h('span', { class: 'chip' }, term('성숙도'), ' · ', hy.maturity || '미정'),
         h('span', { class: 'muted small' }, `근거 기간 ${fmtDate(hy.first_date)} – ${fmtDate(hy.last_date)}`),
-        h('a', { class: 'btn small', href: `#/wheel/${hy.id}` }, '이 이슈의 퓨처스 휠 →'))),
+        h('a', { class: 'btn small', href: `#/wheel/${hy.id}` }, '이 이슈의 미래전개도 →'))),
     p.megatrends ? h('section', { class: 'callout none pk-mt', 'aria-label': '상위 메가트렌드' }, h('div', { class: 'ci', 'aria-hidden': 'true' }, 'M'),
       h('div', null, h('h3', null, '이 이슈가 놓인 큰 흐름(메가트렌드 후보)'),
         p.megatrends.length

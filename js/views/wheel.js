@@ -21,7 +21,7 @@ export async function render(params) {
   const ov = await api.overview();
   const hyps = ov.hypotheses || [];
   const root = h('div');
-  root.append(pageHead('4 · 퓨처스 휠', '이 이슈 둘레에서 무슨 일이 일어났고, 무슨 일이 이어질 수 있는가',
+  root.append(pageHead('4 · 미래전개도', '이 이슈 둘레에서 무슨 일이 일어났고, 무슨 일이 이어질 수 있는가',
     '가운데가 이슈(가설)입니다. 왼쪽은 원인 쪽, 오른쪽은 결과 쪽 사건이고, 위·아래는 인과가 분명하지 않은 연관 사건입니다. 바깥 고리일수록 이슈에서 멀리 떨어진 사건입니다.', null, true));
   if (!hyps.length) { root.append(stateView('empty', '가설이 없습니다', '선택할 가설 데이터가 비어 있습니다.')); return root; }
   const hid = hyps.some((x) => x.id === params[0]) ? params[0] : hyps[0].id;
@@ -48,7 +48,7 @@ export async function render(params) {
   return root;
 
   function draw(d, focusId) {
-    if (!(d.events || []).length) { clear(holder); clear(side); clear(fbar); holder.append(stateView('empty', '이 가설은 신호가 적어 사건 초안이 없습니다', '퓨처스 휠은 사건 초안이 있는 가설에서만 그려집니다. 다른 가설을 고르거나, 이슈 패킷에서 근거 신호를 볼 수 있습니다.', h('a', { class: 'btn primary', href: `#/packet/${d.center.id}` }, '이 가설의 근거 묶음 보기'))); return; }
+    if (!(d.events || []).length) { clear(holder); clear(side); clear(fbar); holder.append(stateView('empty', '이 가설은 신호가 적어 사건 초안이 없습니다', '미래전개도은 사건 초안이 있는 가설에서만 그려집니다. 다른 가설을 고르거나, 이슈 패킷에서 근거 신호를 볼 수 있습니다.', h('a', { class: 'btn primary', href: `#/packet/${d.center.id}` }, '이 가설의 근거 묶음 보기'))); return; }
     clear(holder); clear(side); clear(fbar);
     const lg = d.legend || {};
     const bub = VIEW === 'bubble';
@@ -72,7 +72,7 @@ export async function render(params) {
     const bbox = { x: x0 - PAD, y: y0 - PAD - TOP, w: x1 - x0 + PAD * 2, h: y1 - y0 + PAD * 2 + TOP };
     let vb = { ...bbox };
 
-    const svg = S('svg', { class: 'wheel-svg' + (bub ? ' bub' : ''), role: 'group', preserveAspectRatio: 'xMidYMid meet', 'aria-label': `${d.center.name} 중심 퓨처스 휠, 사건 ${ev.length}개` });
+    const svg = S('svg', { class: 'wheel-svg' + (bub ? ' bub' : ''), role: 'group', preserveAspectRatio: 'xMidYMid meet', 'aria-label': `${d.center.name} 중심 미래전개도, 사건 ${ev.length}개` });
     const setVB = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
     setVB();
     svg.style.aspectRatio = `${bbox.w} / ${bbox.h}`;
@@ -204,7 +204,7 @@ export async function render(params) {
     const snap = h('button', { type: 'button', class: 'btn small', 'data-act': 'snap', title: '지금 보는 휠을 그림 파일(PNG)로 저장합니다', onclick: async (be) => {
       const b = be.currentTarget; b.disabled = true; const t0 = b.textContent; b.textContent = '저장 중…';
       try {
-        await savePng(svg, { title: `퓨처스 휠 · ${d.center.name}`, sub: `주제 ${getTheme()} · 사건 ${ev.length}개 · ${today()}`, filename: `wheel_${getTheme()}_${stamp()}.png`,
+        await savePng(svg, { title: `미래전개도 · ${d.center.name}`, sub: `주제 ${getTheme()} · 사건 ${ev.length}개 · ${today()}`, filename: `wheel_${getTheme()}_${stamp()}.png`,
           legend: bub ? ['테두리: 굵은 초록 = 1차 파급(이슈 바로 다음), 주황 = 2차, 가는 먹색 = 3차 이상', '점선 = 추론(에이전트 상상, 근거 신호 없음·미검증) · 짧은 점선 = 사람이 직접 입력 · 왼쪽 원인 → 가운데 → 오른쪽 결과']
             : ['실선 상자 = 발생(신호 근거) · 점선 = 추론(에이전트 상상, 미검증) · 둥근 점선 = 사람 추가', '화살표는 원인에서 결과로 한 방향, 양쪽 화살표는 상관·불명확'] });
         b.textContent = '저장됨 ✓';

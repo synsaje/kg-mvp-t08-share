@@ -26,9 +26,9 @@ export async function render(params) {
   const [cld, ov] = await Promise.all([api.cld(), api.overview()]);
   const ed = await loadOverrides(getTheme());
   const root = h('div');
-  root.append(pageHead('3 · 인과순환지도 (CLD)', '변수들이 서로를 어떻게 움직이는가',
+  root.append(pageHead('3 · 인과관계지도', '변수들이 서로를 어떻게 움직이는가',
     '원은 변수, 화살표는 “원인 → 결과” 연결입니다. 원이 클수록 근거 신호가 많고, 실선일수록 에이전트 검증을 통과한 연결입니다. 자세한 속성은 올려 두거나 눌러서 오른쪽 패널에서 봅니다.', null, true));
-  if (!cld.variables?.length) { root.append(stateView('empty', '이 주제의 인과순환지도는 준비 중입니다', `주제 ${getTheme()}에는 아직 변수·연결 초안이 없습니다. 이슈 패킷에서 가설과 근거 신호는 볼 수 있습니다.`, h('a', { class: 'btn primary', href: '#/packet' }, '이슈 패킷 보기'))); return root; }
+  if (!cld.variables?.length) { root.append(stateView('empty', '이 주제의 인과관계지도는 준비 중입니다', `주제 ${getTheme()}에는 아직 변수·연결 초안이 없습니다. 이슈 패킷에서 가설과 근거 신호는 볼 수 있습니다.`, h('a', { class: 'btn primary', href: '#/packet' }, '이슈 패킷 보기'))); return root; }
 
   const hyps = byId(ov.hypotheses || []);
   const V = byId(cld.variables), E = byId(cld.edges), L = byId(cld.loops || []);
@@ -70,7 +70,7 @@ export async function render(params) {
   else if (k0 === 'loop' && L[id0]) { st.loop = id0; st.sel = { t: 'loop', id: id0 }; st.mode = 'loop'; }
 
   /* SVG 뼈대 */
-  const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': `인과순환지도: 변수 ${cld.variables.length}개, 연결 ${cld.edges.length}개, 순환 ${(cld.loops || []).length}개` });
+  const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': `인과관계지도: 변수 ${cld.variables.length}개, 연결 ${cld.edges.length}개, 순환 ${(cld.loops || []).length}개` });
   const gHalo = S('g'), gEdge = S('g'), gSym = S('g'), gNode = S('g');
   svg.append(S('rect', { x: -2000, y: -2000, width: 5000, height: 5000, fill: 'transparent', 'data-bg': '1' }), gHalo, gEdge, gSym, gNode);
   const eEl = {}, nEl = {}, sEl = {};
@@ -280,7 +280,7 @@ export async function render(params) {
         h('div', { class: 'sub' }, h('h3', null, `이 변수에 영향을 주는 연결 ${ins.length}`), ins.length ? ins.map((e) => edgeLine(e, e.dst)) : h('p', { class: 'muted small' }, '들어오는 연결이 없습니다.')),
         h('div', { class: 'sub' }, h('h3', null, `이 변수가 영향을 주는 연결 ${outs.length}`), outs.length ? outs.map((e) => edgeLine(e, e.src)) : h('p', { class: 'muted small' }, '나가는 연결이 없습니다.')),
         h('div', { class: 'sub' }, h('h3', null, `근거 신호 ${(v.evidence || []).length}건`), (v.evidence || []).length ? signalCards(v.evidence) : h('p', { class: 'muted small' }, '없음')),
-        (v.hyp_ids || []).length ? h('div', { class: 'sub' }, h('h3', null, '이 변수가 근거인 가설의 퓨처스 휠'), v.hyp_ids.map((id) => h('a', { class: 'btn small', style: 'margin:0 6px 6px 0', href: `#/wheel/${id}`, title: hyps[id]?.name }, `${id} 휠 →`))) : '');
+        (v.hyp_ids || []).length ? h('div', { class: 'sub' }, h('h3', null, '이 변수가 근거인 가설의 미래전개도'), v.hyp_ids.map((id) => h('a', { class: 'btn small', style: 'margin:0 6px 6px 0', href: `#/wheel/${id}`, title: hyps[id]?.name }, `${id} 휠 →`))) : '');
       return;
     }
     if (target.t === 'edge' && E[target.id]?.user) {
@@ -460,7 +460,7 @@ export async function render(params) {
       const b = ev.currentTarget; b.disabled = true; const t0 = b.textContent; b.textContent = '저장 중…';
       try {
         const nu = cld.edges.filter((e) => e.user).length;
-        await savePng(svg, { title: `인과순환지도 · 주제 ${getTheme()}`, sub: `변수 ${cld.variables.length}개 · 연결 ${cld.edges.length - nu - nHid()}개${nu ? ` · 연구자 추가 ${nu}개` : ''} · ${today()}`, filename: `cld_${getTheme()}_${stamp()}.png`,
+        await savePng(svg, { title: `인과관계지도 · 주제 ${getTheme()}`, sub: `변수 ${cld.variables.length}개 · 연결 ${cld.edges.length - nu - nHid()}개${nu ? ` · 연구자 추가 ${nu}개` : ''} · ${today()}`, filename: `cld_${getTheme()}_${stamp()}.png`,
           legend: ['선: 실선 = 검증 통과, 파선 = 초안·미검증, 느낌표 = 검증 이견, // = 시차 있음', '색: 파랑 + = 같은 방향, 주황 − = 반대 방향 (순환 보기에서는 순환 종류 색)' + (nu ? ' · 황금 점선 ✎ = 연구자 추가(검증 없음)' : '')] });
         b.textContent = '저장됨 ✓';
       } catch (e) { b.textContent = '저장 실패'; console.warn(e); }

@@ -780,6 +780,31 @@ body.is-home .site-foot { border-top: 0; margin-top: 0; padding-top: 0; }
 }
 @media (max-width: 560px) { .hyp-list { grid-template-columns: minmax(0, 1fr); } }
 
+/* 대문: 하늘(별·달). 배와 섬은 home.js의 far-layer(파도 svg 안)에서 그린다. */
+.hero-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.hero-sky .star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #FFF6D6; box-shadow: 0 0 6px 1px rgba(255, 246, 214, .6); opacity: 0; animation: star-tw var(--du) ease-in-out infinite; animation-delay: var(--dl); }
+@keyframes star-tw { 0%, 100% { opacity: 0; transform: scale(.6); } 45%, 55% { opacity: .85; transform: scale(1); } }
+.hero-sky .moon { position: absolute; left: 80%; top: 10%; opacity: 0; filter: drop-shadow(0 0 12px rgba(255, 241, 196, .5)); }
+.hero-waves .far-layer .far { will-change: transform, opacity; }
+@media (max-width: 640px) { .hero-sky .moon { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .hero-sky .star { animation: none !important; opacity: .5; } }
+
+/* ── 한/영 전환 버튼 ── */
+#lang { font-weight: 700; letter-spacing: .04em; margin-right: 6px; min-width: 40px; }
+.lang-note { margin-left: 10px; font-size: var(--fs-xs); opacity: .85; }
+.lang-note::before { content: "· "; }
+
+/* 영어 모드: 탭 이름이 길어 한 줄에 들어가도록 간격을 줄인다 */
+html[lang="en"] .topbar-in { gap: var(--sp-4); }
+html[lang="en"] .tab { padding-left: 8px; padding-right: 8px; gap: 5px; font-size: .9rem; white-space: nowrap; }
+html[lang="en"] .brand small { display: none; }
+@media (max-width: 860px) {
+  html[lang="en"] .brand { font-size: .95rem; }
+  #lang { margin-right: 0; min-width: 36px; }
+  html[lang="en"] .tabs { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+  html[lang="en"] .tab { padding: 8px 2px; font-size: .8rem; white-space: nowrap; }
+}
+
 .pm-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--sp-3); }
 .pm-card { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 108px; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: inherit; text-decoration: none; }
 .pm-item.open .pm-card { border: 2px solid #2A8FA8; box-shadow: var(--shadow-1); }

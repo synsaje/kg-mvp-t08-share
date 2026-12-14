@@ -14,13 +14,13 @@ async function getJSON(url) {
   try { return await res.json(); } catch (e) { throw new Error('응답을 해석하지 못했습니다.'); }
 }
 function url(path) {
-  path = path.split('?')[0]; let r;
+  const en = /[?&]lang=en/.test(path); path = path.split('?')[0]; let r; const D = en ? 'data/en_' : 'data/';
   if (/^\/api\/map$/.test(path)) return 'data/map.json';
-  if (/^\/api\/megatrends$/.test(path)) return 'data/megatrends.json';
-  if ((r = path.match(/^\/api\/(themes|overview|cld|gaps)$/))) return `data/${r[1]}.json`;
-  if ((r = path.match(/^\/api\/hypotheses\/([^/]+)\/packet$/))) return `data/packet_${r[1]}.json`;
-  if ((r = path.match(/^\/api\/wheel\/([^/]+)$/))) return `data/wheel_${r[1]}.json`;
-  if ((r = path.match(/^\/api\/signals\/([^/]+)$/))) return `data/signal_${r[1]}.json`;
+  if (/^\/api\/megatrends$/.test(path)) return `${D}megatrends.json`;
+  if ((r = path.match(/^\/api\/(themes|overview|cld|gaps)$/))) return `${D}${r[1]}.json`;
+  if ((r = path.match(/^\/api\/hypotheses\/([^/]+)\/packet$/))) return `${D}packet_${r[1]}.json`;
+  if ((r = path.match(/^\/api\/wheel\/([^/]+)$/))) return `${D}wheel_${r[1]}.json`;
+  if ((r = path.match(/^\/api\/signals\/([^/]+)$/))) return `${D}signal_${r[1]}.json`;
   throw new Error('이 공개본에 없는 화면입니다.');
 }
 function url_unused(path) {

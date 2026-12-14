@@ -111,7 +111,7 @@ export function setLang(next, persist = true) {
 export function initI18n() {
   let q = null, saved = null;
   try { q = new URLSearchParams(location.search).get('lang'); saved = localStorage.getItem(KEY); } catch (e) { /* 무시 */ }
-  const start = (q === 'en' || q === 'ko') ? q : (saved === 'en' ? 'en' : 'ko');
+  const start = (q === 'en' || q === 'ko') ? q : 'ko'; // 공개본: 저장된 언어는 따르지 않는다
   mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
   const b = document.getElementById('lang');
   if (b) b.addEventListener('click', () => setLang(lang === 'en' ? 'ko' : 'en'));

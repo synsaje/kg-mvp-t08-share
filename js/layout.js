@@ -49,11 +49,12 @@ export function resolveOverlaps(nodes, passes = 30, gap = 12, bounds) {
   }
 }
 export function wrapLabel(text, max = 9) {
+  if (!/[\u3131-\u318E\uAC00-\uD7A3]/.test(text)) max = Math.round(max * 1.9); // 영문은 글자 폭이 좁아 한 줄에 더 담고, 낱말 가운데서 끊지 않는다
   const words = text.split(/\s+/), lines = []; let cur = '';
   const push = () => { if (cur) lines.push(cur); cur = ''; };
   for (let w of words) {
     while (w.length > max) { // 긴 낱말은 가운뎃점·붙임표 뒤에서 먼저 자른다
-      let cut = Math.max(w.slice(0, max).lastIndexOf('·'), w.slice(0, max).lastIndexOf('·'));
+      let cut = Math.max(w.slice(0, max).lastIndexOf('·'), w.slice(0, max).lastIndexOf('-'));
       cut = cut > 2 ? cut + 1 : max; if (cur) push(); lines.push(w.slice(0, cut)); w = w.slice(cut);
     }
     if (!cur) cur = w; else if ((cur + ' ' + w).length <= max + 1) cur += ' ' + w; else { push(); cur = w; }

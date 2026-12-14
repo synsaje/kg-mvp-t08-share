@@ -2713,6 +2713,46 @@ export const PAIRS = [
 "Evidence signals ↕"
 ],
 [
+"이 공개본에는 {}개만 보입니다",
+"Only {1} shown in this public edition"
+],
+[
+"Reinforcing {}개",
+"Reinforcing {1}"
+],
+[
+"Balancing {}개",
+"Balancing {1}"
+],
+[
+"발생 ▸ {}",
+"Occurred ▸ {1}"
+],
+[
+"추론 ▸ {}",
+"Inferred ▸ {1}"
+],
+[
+"{} 외 {}",
+"{1} +{2} more"
+],
+[
+"이 주제의 근거 신호 가운데 가설마다 최신 4건만 카드로 모았습니다(공개본은 일부만 보여 줍니다). 전체 신호는 이슈 패킷에서 볼 수 있습니다. 유형·가설·검색어로 좁히고, 카드를 누르면 출처가 펼쳐집니다. 신호는 관측된 사실의 기록이며 전망이 아닙니다.",
+"This page collects evidence signals for the topic as cards, showing only the latest 4 per hypothesis (the public edition shows a subset). All signals can be viewed in the Issue Packet. Narrow by type, hypothesis or search term, and click a card to expand its sources. Signals are records of observed facts, not forecasts."
+],
+[
+"강화 {}개",
+"Reinforcing {1}"
+],
+[
+"균형 {}개",
+"Balancing {1}"
+],
+[
+"전체 {}",
+"All {1}"
+],
+[
 "이머징 이슈 인과관계지도 · 검토용 초안",
 "Emerging Issues Causal Map · Draft for Review"
 ],

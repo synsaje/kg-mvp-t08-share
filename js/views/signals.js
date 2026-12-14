@@ -2,6 +2,7 @@
 import { api } from '../api.js';
 import { h, pageHead, stateView } from '../util.js';
 import { themeQ } from '../theme.js';
+import { trData } from '../i18n_data.js';
 import { sourceList, srcItem } from './packet.js';
 
 // 유형은 색·아이콘·글자 세 가지로 구분한다
@@ -52,7 +53,7 @@ export async function render(params = []) {
     const k = v ? kindOf(v) : null;
     const b = h('button', { type: 'button', class: 'sg-seg', 'aria-pressed': String(v === st.type), 'data-type': v,
       onclick: () => { st.type = v; typeBtns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.type === v))); draw(); } },
-      k ? h('span', { 'aria-hidden': 'true' }, k.icon) : null, `${label} ${n}`);
+      k ? h('span', { 'aria-hidden': 'true' }, k.icon) : null, `${trData(label)} ${n}`);
     return b;
   });
   const sel = h('select', { id: 'sg-hyp', onchange: (e) => { st.hid = e.target.value; draw(); } },

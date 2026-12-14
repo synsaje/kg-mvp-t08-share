@@ -1,5 +1,6 @@
 // 데이터 접근: ?mock=1 이면 web/mock/*.json, 아니면 /api/... (API_CONTRACT.md)
 import { getTheme } from './theme.js';
+import { withLang } from './i18n_data.js';
 export const MOCK = new URLSearchParams(location.search).get('mock') === '1';
 export const NOTICE = '검토용 초안, 미검증 · 후보 경로, 에이전트 검증, 투자 판단·예측 아님';
 const cache = new Map();
@@ -35,6 +36,7 @@ function url_unused(path) {
   throw new Error('알 수 없는 경로: ' + path);
 }
 async function cached(path) {
+  path = withLang(path);
   if (!cache.has(path)) cache.set(path, getJSON(url(path)).catch((e) => { cache.delete(path); throw e; }));
   return cache.get(path);
 }
@@ -52,7 +54,7 @@ export const api = {
   megatrends: () => cached('/api/megatrends'),
   signal: (sid) => cached(`/api/signals/${encodeURIComponent(sid)}`),
   async wheel(hid) {
-    const d = await getJSON(url(`/api/wheel/${encodeURIComponent(hid)}`));
+    const d = await getJSON(url(withLang(`/api/wheel/${encodeURIComponent(hid)}`)));
     if (MOCK) { // 목 모드: 브라우저에 저장된 사람 사건을 합친다
       const ex = localEvents()[hid] || { events: [], links: [] };
       return { ...d, events: [...d.events, ...ex.events], links: [...d.links, ...ex.links] };

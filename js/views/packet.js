@@ -1,4 +1,5 @@
 import { api } from '../api.js';
+import { trData } from '../i18n_data.js';
 import { h, term, pageHead, statusChip, polBadge, stateView, fmtDate, byId, loopLabel } from '../util.js';
 
 export async function render(params) {
@@ -38,7 +39,7 @@ export async function render(params) {
     p.megatrends ? h('section', { class: 'callout none pk-mt', 'aria-label': '상위 메가트렌드' }, h('div', { class: 'ci', 'aria-hidden': 'true' }, 'M'),
       h('div', null, h('h3', null, '이 이슈가 놓인 큰 흐름(메가트렌드 후보)'),
         p.megatrends.length
-          ? h('ul', { class: 'pk-mtl' }, p.megatrends.map((m) => h('li', null, h('a', { href: '#/megatrend' }, m.name), ' ', h('span', { class: 'mt-str ' + (m.strength === '직접' ? 'd' : 'i') }, m.strength), h('div', { class: 'small muted' }, m.reason))))
+          ? h('ul', { class: 'pk-mtl' }, p.megatrends.map((m) => h('li', null, h('a', { href: '#/megatrend' }, m.name), ' ', h('span', { class: 'mt-str ' + (m.strength === '직접' ? 'd' : 'i') }, trData(m.strength)), h('div', { class: 'small muted' }, m.reason))))
           : h('div', { class: 'small' }, '연결된 메가트렌드 후보가 없습니다.'),
         h('div', { class: 'small muted' }, 'AI가 제안한 후보이며 사람이 확인하지 않았습니다.'))) : document.createComment(''),
     p.counter_evidence_flag

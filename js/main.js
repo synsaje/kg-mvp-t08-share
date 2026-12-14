@@ -98,7 +98,7 @@ async function route() {
   }
 }
 export function go(hash) { location.hash = hash; }
-document.addEventListener('langchange', () => { if (parseHash().parts[0] === 'map') route(); }); // 지도 글자는 JS가 줄바꿈하므로 다시 그린다
+document.addEventListener('langchange', () => { api.themes().then((r) => { themes = r.themes || []; drawThemebar(); }).catch(() => {}); route(); }); // 지도 글자는 JS가 줄바꿈하므로 다시 그린다
 window.addEventListener('hashchange', () => { window.scrollTo(0, 0); route(); });
 api.themes().then((r) => { themes = r.themes || []; drawThemebar(); }).catch(() => {});
 route();

@@ -1,5 +1,6 @@
 import { h, pageHead } from '../util.js';
 import { api } from '../api.js';
+import { trData } from '../i18n_data.js';
 
 // 정의는 호라이즌 스캐닝 판정 기준(KY-horizon-scanning 2장)과 아키텍처 문서 6.5 '상위' 관계를 따른다.
 const LAYERS = [
@@ -42,7 +43,7 @@ function cands(mt) {
         h('h4', { class: 'mt-sub' }, `이 흐름 아래의 이슈(가설) ${m.n_hyp_all ?? m.hyps.length}개` + (m.n_hyp_all != null && m.n_hyp_all > m.hyps.length ? ` · 이 공개본에는 ${m.hyps.length}개만 보입니다` : '')),
         h('ul', { class: 'mt-hyps' }, m.hyps.map((x) => h('li', null,
           h('a', { href: `#/packet/${x.hyp_id}` }, `${x.hyp_id} · ${x.name}`),
-          h('span', { class: 'mt-str ' + (x.strength === '직접' ? 'd' : 'i') }, x.strength),
+          h('span', { class: 'mt-str ' + (x.strength === '직접' ? 'd' : 'i') }, trData(x.strength)),
           h('em', null, x.reason)))),
         h('h4', { class: 'mt-sub' }, `근거 메가트렌드 신호 ${m.signals.length}건`),
         h('ul', { class: 'mt-sigs' }, m.signals.map((x) => h('li', null, h('span', null, x.sig_name), h('em', null, x.reason)))))))));
